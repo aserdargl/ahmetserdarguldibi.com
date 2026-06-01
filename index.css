@@ -284,6 +284,11 @@
   margin: -68px 25px 0 auto;
 }
 
+.u-section-2 .u-btn-2 {
+  background-image: none;
+  padding: 0;
+}
+
 .u-section-2 .u-text-4 {
   margin: 26px 20px 0 51px;
 }
