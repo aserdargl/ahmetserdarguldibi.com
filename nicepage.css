@@ -48903,6 +48903,11 @@ a.u-link.u-text-hover-color-var.hover {
 .u-header .u-container-layout-3 {
   padding: 0 30px 0 0;
 }
+
+.u-header .u-custom-html-1 {
+  margin-top: -77px;
+  margin-bottom: 60px;
+}
 @media (max-width: 1199px) {
    .u-header {
     background-position: 50% 50%;
@@ -48911,7 +48916,7 @@ a.u-link.u-text-hover-color-var.hover {
   }
 
   .u-header .u-sheet-1 {
-    min-height: 331px;
+    min-height: 88px;
   }
 
   .u-header .u-layout-cell-1 {
@@ -48934,7 +48939,7 @@ a.u-link.u-text-hover-color-var.hover {
 }
 @media (max-width: 991px) {
   .u-header .u-sheet-1 {
-    min-height: 318px;
+    min-height: 100px;
   }
 
   .u-header .u-layout-cell-1 {
@@ -48951,7 +48956,7 @@ a.u-link.u-text-hover-color-var.hover {
 }
 @media (max-width: 767px) {
   .u-header .u-sheet-1 {
-    min-height: 1766px;
+    min-height: 1006px;
   }
 
   .u-header .u-layout-cell-1 {
@@ -48968,7 +48973,7 @@ a.u-link.u-text-hover-color-var.hover {
 }
 @media (max-width: 575px) {
   .u-header .u-sheet-1 {
-    min-height: 1112px;
+    min-height: 634px;
   }
 
   .u-header .u-layout-cell-1 {
@@ -48988,13 +48993,13 @@ a.u-link.u-text-hover-color-var.hover {
 }
 
 .u-footer .u-sheet-1 {
-  min-height: 69px;
+  min-height: 70px;
 }
 
 .u-footer .u-text-1 {
   font-size: 0.75rem;
   width: 247px;
-  margin: 6px auto;
+  margin: 9px auto 4px;
 }
 @media (max-width: 1199px) {
    .u-footer {
@@ -49002,26 +49007,10 @@ a.u-link.u-text-hover-color-var.hover {
     background-repeat: no-repeat, repeat;
     background-size: cover, auto;
   }
+}
 
-  .u-footer .u-sheet-1 {
-    min-height: 99px;
-  }
-}
-@media (max-width: 991px) {
-  .u-footer .u-sheet-1 {
-    min-height: 76px;
-  }
-}
-@media (max-width: 767px) {
-  .u-footer .u-sheet-1 {
-    min-height: 57px;
-  }
-}
-@media (max-width: 575px) {
-  .u-footer .u-sheet-1 {
-    min-height: 47px;
-  }
-}
+
+
 
  /*begin-variables base-font-size*/ 
  html { font-size: 16px; }
