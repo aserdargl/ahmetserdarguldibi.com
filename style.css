@@ -1,0 +1,129 @@
+/* Genel Ayarlar ve Dış Arka Plan (Görseldeki kenar rengi) */
+body {
+    background-color: #EBE5CD; /* Açık parşömen / krem tonu */
+    font-family: 'Georgia', 'Times New Roman', serif; /* Klasik, akademik font */
+    color: #222;
+    margin: 0;
+    padding: 40px 0;
+}
+
+/* Boxed Layout - Ortadaki Ana Kutu (Görseldeki iç renk) */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #EAF1D5; /* Hafif yeşilimsi ferah ton */
+    padding: 40px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1); /* Hafif gölge */
+    border: 1px solid #d4cfae;
+    min-height: 80vh;
+}
+
+/* Menü Ayarları */
+nav {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.nav-links li a:hover {
+    color: #555;
+    text-decoration: underline;
+}
+
+/* Açılır Menü (Dropdown) Ayarları */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #EBE5CD;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    z-index: 1;
+    border: 1px solid #d4cfae;
+    margin-top: 10px;
+}
+
+.dropdown-content a {
+    color: #222;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.dropdown-content a:hover {
+    background-color: #EAF1D5;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Çizgiler */
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #555;
+    margin: 30px 0;
+}
+
+/* Profil ve İçerik Bölümleri */
+.profile-section {
+    text-align: right;
+    margin-bottom: 40px;
+}
+
+.profile-text h2 {
+    margin-bottom: 5px;
+    font-size: 20px;
+}
+
+.profile-text p {
+    margin: 5px 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.email {
+    margin-top: 20px !important;
+    font-style: italic;
+}
+
+.section-title {
+    text-align: center;
+    text-decoration: underline;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.project-box {
+    margin-bottom: 30px;
+    padding: 15px;
+    border-left: 4px solid #555;
+}
+
+.project-box h3 {
+    margin-top: 0;
+    text-decoration: underline;
+}

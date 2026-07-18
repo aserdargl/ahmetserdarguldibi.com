@@ -49015,3 +49015,59 @@ a.u-link.u-text-hover-color-var.hover {
  /*begin-variables base-font-size*/ 
  html { font-size: 16px; }
  /*end-variables base-font-size*/
+
+/* Mobile layout safeguards shared by every exported page. */
+@media (max-width: 767px) {
+  section .u-sheet,
+  section .u-layout-cell {
+    min-height: 0 !important;
+  }
+
+  section .u-layout-row > .u-size-6 {
+    display: none;
+  }
+
+  section .u-layout-row > .u-size-48 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  section .u-group {
+    width: calc(100% - 32px) !important;
+    margin: 16px auto !important;
+  }
+
+  .u-header .u-sheet-1 {
+    min-height: 100px;
+  }
+
+  .u-header .u-layout-cell-1,
+  .u-header .u-layout-cell-3 {
+    display: none;
+  }
+
+  .u-header .u-layout-cell-2 {
+    min-height: 100px;
+    width: 100%;
+  }
+
+  .u-header .u-image-1 {
+    width: 52px;
+    height: 60px;
+    margin: 20px 0 0 16px;
+  }
+
+  .u-header .u-menu-1 {
+    margin: -50px 16px 0 auto;
+  }
+
+  .u-header .u-custom-html-1 {
+    display: none;
+  }
+
+  img,
+  iframe {
+    max-width: 100%;
+  }
+}

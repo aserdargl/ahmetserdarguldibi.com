@@ -527,3 +527,28 @@
     min-height: 3853px;
   }
 }
+
+@media (max-width: 767px) {
+  .u-section-1 .u-container-layout-2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 28px 20px;
+  }
+
+  .u-section-1 .u-text-1 {
+    flex: 1 1 190px;
+    order: 2;
+    margin: 0;
+  }
+
+  .u-section-1 .u-image-1 {
+    display: block;
+    flex: 0 0 112px;
+    order: 1;
+    width: 112px;
+    height: 112px;
+    margin: 0;
+  }
+}
