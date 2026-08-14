@@ -226,13 +226,14 @@
   margin: -75px 0 0 auto;
 }
 
-.u-section-2 .u-btn-1 {
-  background-image: none;
-  padding: 0;
-}
-
 .u-section-2 .u-text-2 {
   margin: 36px 0 0 25px;
+}
+
+.u-section-2 .u-shape-1 {
+  height: 230px;
+  margin-top: -219px;
+  margin-bottom: 0;
 }
 
 .u-section-2 .u-group-2 {
@@ -252,7 +253,7 @@
   height: 83px;
   object-position: 50% 50%;
   --radius: 10px;
-  margin: 0 auto 0 51px;
+  margin: 0 auto 0 27px;
 }
 
 .u-section-2 .u-text-3 {
@@ -261,13 +262,13 @@
   margin: -68px 25px 0 auto;
 }
 
-.u-section-2 .u-btn-2 {
+.u-section-2 .u-btn-1 {
   background-image: none;
   padding: 0;
 }
 
 .u-section-2 .u-text-4 {
-  margin: 26px 20px 0 51px;
+  margin: 26px 20px 0 27px;
 }
 
 .u-section-2 .u-group-3 {
@@ -287,7 +288,7 @@
   margin: 15px 15px 0 auto;
 }
 
-.u-section-2 .u-btn-3 {
+.u-section-2 .u-btn-2 {
   background-image: none;
   padding: 0;
 }
@@ -525,31 +526,5 @@
 
   .u-section-2 .u-layout-cell-3 {
     min-height: 3853px;
-  }
-}
-
-@media (max-width: 767px) {
-  .u-section-1 .u-container-layout-2 {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 28px 20px;
-  }
-
-  .u-section-1 .u-text-1 {
-    flex: 1 1 auto;
-    min-width: 0;
-    order: 2;
-    margin: 0;
-  }
-
-  .u-section-1 .u-image-1 {
-    display: block;
-    flex: 0 0 104px;
-    order: 1;
-    width: 104px;
-    height: 104px;
-    margin: 0;
   }
 }
