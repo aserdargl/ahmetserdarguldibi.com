@@ -3,6 +3,13 @@ setlocal
 
 cd /d "%~dp0"
 
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tests\verify-publish-root.ps1"
+if errorlevel 1 (
+  echo Yayin kok dizini dogrulanamadi.
+  pause
+  exit /b 1
+)
+
 git add -A
 git diff --cached --quiet
 if %errorlevel% equ 0 (

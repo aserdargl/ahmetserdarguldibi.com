@@ -46011,7 +46011,7 @@ a.u-link.u-text-hover-color-var.hover {
   padding: 10px 20px;
 }
 
-.u-header .u-nav-3 {
+.u-header .u-nav-4 {
   font-size: 1.25rem;
 }
 
@@ -46112,13 +46112,13 @@ a.u-link.u-text-hover-color-var.hover {
 }
 
 .u-footer .u-sheet-1 {
-  min-height: 70px;
+  min-height: 65px;
 }
 
 .u-footer .u-text-1 {
   font-size: 0.75rem;
   width: 247px;
-  margin: 9px auto 4px;
+  margin: 0 auto 4px;
 }
 @media (max-width: 1199px) {
    .u-footer {
