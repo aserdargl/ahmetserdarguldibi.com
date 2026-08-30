@@ -3,6 +3,13 @@ setlocal
 
 cd /d "%~dp0"
 
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\sync-export-to-root.ps1"
+if errorlevel 1 (
+  echo Site dis aktarimi yayin kokune alinamadi.
+  pause
+  exit /b 1
+)
+
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tests\verify-publish-root.ps1"
 if errorlevel 1 (
   echo Yayin kok dizini dogrulanamadi.
