@@ -1,2 +1,5 @@
 SyncToGitHub.exe
 SyncToGitHub.pdb
+
+# Local Netlify folder
+.netlify
