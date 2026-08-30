@@ -1,0 +1,33 @@
+ .u-section-1 {
+  background-position: 0px 0px;
+  background-repeat: no-repeat, repeat;
+  background-size: auto;
+}
+
+.u-section-1 .u-sheet-1 {
+  min-height: 827px;
+}
+
+@media (max-width: 1199px) {
+  .u-section-1 .u-sheet-1 {
+    min-height: 914px;
+  }
+}
+
+@media (max-width: 991px) {
+  .u-section-1 .u-sheet-1 {
+    min-height: 700px;
+  }
+}
+
+@media (max-width: 767px) {
+  .u-section-1 .u-sheet-1 {
+    min-height: 10500px;
+  }
+}
+
+@media (max-width: 575px) {
+  .u-section-1 .u-sheet-1 {
+    min-height: 6612px;
+  }
+}
