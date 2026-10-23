@@ -10,7 +10,7 @@
 .hero-copy { padding-top: 8px; }
 .hero h1 { font: 600 22px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; margin-bottom: 14px; }
 .hero .intro { max-width: none; font-size: 15px; line-height: 1.75; margin-bottom: 12px; color: var(--ink); }
-.portrait { float: right; width: 156px; margin: 0 0 12px 28px; padding: 5px; border: 1px solid #caccc2; border-radius: 4px; background: transparent; }
+.portrait { float: left; width: 156px; margin: 0 28px 12px 0; padding: 5px; border: 1px solid #caccc2; border-radius: 4px; background: transparent; }
 .portrait > img { width: 100%; border-radius: 2px; filter: none; }
 .profile-links { margin-inline: 40px; padding-block: 14px; }
 h2 { font: 600 21px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
@@ -36,7 +36,7 @@ h2 { font: 600 21px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
   .hero-copy { padding-top: 0; }
   .hero h1 { font-size: 18px; margin-bottom: 12px; }
   .hero .intro { font-size: 14px; }
-  .portrait { width: 88px; margin: 0 0 10px 16px; padding: 3px; }
+  .portrait { width: 88px; margin: 0 16px 10px 0; padding: 3px; }
   .profile-links { margin-inline: 18px; }
   .software-section, .resources { padding: 24px 18px; }
   .resources { padding-top: 0; }
@@ -50,3 +50,24 @@ h2 { font: 600 21px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
 .software-page h1 { font: 600 22px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; margin-bottom: 8px; }
 .page-description { font-size: 13px; color: var(--muted); margin-bottom: 0; }
 .download-label { display: inline-block; margin-top: 6px; font-size: 12px; text-decoration: underline; }
+
+.course-link { display: flex; align-items: start; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 4px; }
+.course-link:hover { border-color: #9ba69c; }
+.course-code { font-size: 14px; font-weight: 600; }
+.course-link h2 { font-size: 17px; margin-bottom: 5px; }
+.course-link p { font-size: 13px; color: var(--muted); margin: 0; }
+.course-page h1, .course-page h1 span { font: 600 22px/1.45 'Segoe UI', Arial, sans-serif !important; letter-spacing: 0; }
+.course-intro { margin-top: 18px; }
+.course-page p, .course-page li { font-size: 14px; line-height: 1.65; }
+.course-page p { margin-bottom: 10px; }
+.course-materials { display: grid; gap: 16px; margin-top: 24px; }
+.course-material { padding: 18px; border: 1px solid var(--line); border-radius: 4px; }
+.course-material h3 { font-size: 16px; line-height: 1.45; margin-bottom: 12px; }
+.course-material ul { padding-left: 20px; }
+.course-material a { text-decoration: underline; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .course-link { gap: 12px; padding: 14px; }
+  .course-code { font-size: 13px; }
+  .course-link h2 { font-size: 16px; }
+  .course-material { padding: 14px; }
+}
