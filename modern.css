@@ -17,13 +17,14 @@ h2 { font: 600 21px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
 .software-section, .resources { padding: 30px 40px; }
 .resources { padding-top: 0; }
 .section-heading { margin-bottom: 18px; }
-.software-card { border-radius: 5px; transition: none; }
+.software-grid { gap: 12px; }
+.software-card { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 12px; padding: 14px; border-radius: 4px; background: transparent; transition: none; }
 .software-card:hover { transform: none; box-shadow: none; border-color: #9ba69c; }
-.card-art { height: 140px; background: #f1f2eb; }
-.card-art img { width: 92px; height: 92px; }
-.card-copy { padding: 18px; }
-.card-copy h3 { font-size: 18px; letter-spacing: 0; }
-.card-copy p { min-height: 0; margin-bottom: 0; }
+.card-art { height: auto; padding-top: 2px; background: transparent; }
+.card-art img { width: 44px; height: 44px; }
+.card-copy { padding: 0; }
+.card-copy h3 { font-size: 16px; line-height: 1.4; letter-spacing: 0; margin-bottom: 5px; }
+.card-copy p { font-size: 12px; line-height: 1.55; min-height: 0; margin-bottom: 0; }
 .contact { margin: 0 40px 30px; padding: 20px 0 0; border-top: 1px solid var(--line); background: none; border-radius: 0; }
 .contact h2 { font-size: 21px; }
 .contact > a { position: static; display: inline-block; margin-top: 10px; border: 0; overflow-wrap: anywhere; }
