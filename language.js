@@ -55,7 +55,7 @@ const englishText = new Map([...turkishText].map(([english, turkish]) => [turkis
 const languageStorageKey = 'preferredSiteLanguage';
 const originalText = new WeakMap();
 const originalAttributes = new WeakMap();
-const languageButtons = document.querySelectorAll('[data-language]');
+const languageToggle = document.querySelector('[data-language-toggle]');
 
 function translateValue(value, language) {
   const trimmed = value.trim();
@@ -76,6 +76,7 @@ function translateText(language) {
 
 function translateAttributes(language) {
   document.querySelectorAll('[aria-label], meta[name="description"]').forEach((element) => {
+    if (element.closest('[data-language-switch]')) return;
     const attribute = element.matches('meta') ? 'content' : 'aria-label';
     if (!originalAttributes.has(element)) originalAttributes.set(element, element.getAttribute(attribute));
     element.setAttribute(attribute, translateValue(originalAttributes.get(element), language));
@@ -88,15 +89,21 @@ function setSiteLanguage(language) {
   document.documentElement.lang = language;
   translateText(language);
   translateAttributes(language);
-  languageButtons.forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.language === language));
-  });
+  if (languageToggle) {
+    const nextLanguageLabel = language === 'tr' ? 'İngilizceye geç' : 'Switch to Turkish';
+    languageToggle.textContent = language.toUpperCase();
+    languageToggle.lang = language;
+    languageToggle.setAttribute('aria-label', nextLanguageLabel);
+    languageToggle.title = nextLanguageLabel;
+  }
   try { localStorage.setItem(languageStorageKey, language); } catch { /* Storage can be disabled. */ }
 }
 
-languageButtons.forEach((button) => {
-  button.addEventListener('click', () => setSiteLanguage(button.dataset.language));
-});
+if (languageToggle) {
+  languageToggle.addEventListener('click', () => {
+    setSiteLanguage(document.documentElement.lang === 'tr' ? 'en' : 'tr');
+  });
+}
 let savedLanguage = 'en';
 try { savedLanguage = localStorage.getItem(languageStorageKey) || 'en'; } catch { /* Use the default. */ }
 setSiteLanguage(savedLanguage === 'tr' ? 'tr' : 'en');
