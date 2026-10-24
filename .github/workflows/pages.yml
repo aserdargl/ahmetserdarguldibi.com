@@ -1,0 +1,66 @@
+name: Publish website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+
+      - name: Prepare static website
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_directory="_site"
+          mkdir "$output_directory"
+
+          # Publish website assets without local tools or hosting configuration.
+          git ls-files -z -- '*.html' '*.css' '*.js' '*.json' \
+            '*.png' '*.jpg' '*.jpeg' '*.svg' '*.gif' '*.webp' '*.ico' \
+            '*.mp3' '*.mp4' '*.pdf' '*.woff' '*.woff2' '*.ttf' \
+            | while IFS= read -r -d '' source_file; do
+              cp --parents "$source_file" "$output_directory/"
+            done
+
+          # Preserve Netlify's lowercase, extensionless page addresses.
+          while IFS= read -r -d '' page; do
+            alias_path="${page,,}"
+            if [[ "$page" != "$alias_path" ]]; then
+              if [[ -e "$alias_path" ]]; then
+                cmp "$page" "$alias_path"
+              else
+                mkdir -p "$(dirname "$alias_path")"
+                cp "$page" "$alias_path"
+              fi
+            fi
+          done < <(find "$output_directory" -type f -name '*.html' -print0)
+          touch "$output_directory/.nojekyll"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publish website
+        id: deployment
+        uses: actions/deploy-pages@v5
