@@ -71,3 +71,14 @@ h2 { font: 600 21px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
   .course-link h2 { font-size: 16px; }
   .course-material { padding: 14px; }
 }
+
+/* Keep the language controls at the far upper right, separate from the mobile menu. */
+.site-header { position: relative; padding-top: 46px; }
+.language-switch { position: absolute; top: 10px; right: 18px; display: flex; gap: 4px; }
+.language-switch button { padding: 2px 7px; border: 1px solid transparent; border-radius: 3px; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
+.language-switch button[aria-pressed="true"] { border-color: var(--line); color: var(--ink); font-weight: 600; }
+.language-switch button:hover { background: #eceee5; }
+@media (max-width: 700px) {
+  .site-header { padding-top: 42px; }
+  .language-switch { top: 8px; right: 12px; }
+}
