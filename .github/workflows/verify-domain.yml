@@ -19,6 +19,8 @@ jobs:
           for nameserver in ns6.wixdns.net ns7.wixdns.net 1.1.1.1 8.8.8.8; do
             echo "DNS server: $nameserver"
             dig +noall +answer +authority @"$nameserver" A "$domain"
+            dig +noall +answer +authority @"$nameserver" AAAA "$domain"
+            dig +noall +answer +authority @"$nameserver" CAA "$domain"
             dig +noall +answer +authority @"$nameserver" CNAME "www.$domain"
           done
 
