@@ -22,8 +22,12 @@ jobs:
             dig +noall +answer +authority @"$nameserver" CNAME "www.$domain"
           done
 
+      - name: Check HTTP origin
+        run: curl --fail --silent --show-error --head --max-time 20 http://ahmetserdarguldibi.com/
+
       - name: Check current HTTPS hosting
         run: curl --fail --silent --show-error --head --max-time 20 https://ahmetserdarguldibi.com/
 
       - name: Verify HTTPS directly on GitHub Pages
+        if: always()
         run: curl --fail --silent --show-error --head --max-time 20 --resolve ahmetserdarguldibi.com:443:185.199.108.153 https://ahmetserdarguldibi.com/
