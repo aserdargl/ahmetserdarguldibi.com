@@ -91,7 +91,8 @@ function setSiteLanguage(language) {
   translateAttributes(language);
   if (languageToggle) {
     const nextLanguageLabel = language === 'tr' ? 'İngilizceye geç' : 'Switch to Turkish';
-    languageToggle.textContent = language.toUpperCase();
+    const flag = languageToggle.querySelector('img');
+    if (flag) flag.src = language === 'tr' ? 'images/flag-tr.svg' : 'images/flag-gb.svg';
     languageToggle.lang = language;
     languageToggle.setAttribute('aria-label', nextLanguageLabel);
     languageToggle.title = nextLanguageLabel;

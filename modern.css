@@ -72,12 +72,13 @@ h2 { font: 600 21px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
   .course-material { padding: 14px; }
 }
 
-/* Contact and language toggle share the same row in both navigation layouts. */
-.nav-actions { display: flex; align-items: center; gap: 8px; }
-.language-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; align-self: stretch; padding: 8px 10px; border: 1px solid #bec8b9; border-radius: 8px; background: #e9eee4; color: var(--ink); font: 600 12px/1.4 'Segoe UI', Arial, sans-serif; cursor: pointer; }
-.language-toggle:hover { background: #dce6d5; border-color: #96a88e; }
-.language-toggle:active { background: #ceddc5; }
+/* One flag below Contact, without a separate colored button surface. */
+.nav-actions { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.language-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; min-height: 32px; padding: 6px; border: 0; border-radius: 4px; background: transparent; color: var(--ink); cursor: pointer; }
+.language-toggle img { width: 28px; height: 18px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px var(--line); }
+.language-toggle:hover { background: var(--line); }
+.language-toggle:active { opacity: .75; }
 @media (max-width: 700px) {
   .nav-actions { margin-top: 6px; }
-  nav .nav-actions .nav-contact { margin-top: 0; flex: 1; }
+  nav .nav-actions .nav-contact { margin-top: 0; align-self: stretch; }
 }
