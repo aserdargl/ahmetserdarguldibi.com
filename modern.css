@@ -72,13 +72,13 @@ h2 { font: 600 21px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
   .course-material { padding: 14px; }
 }
 
-/* One flag below Contact, without a separate colored button surface. */
-.nav-actions { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.language-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; min-height: 32px; padding: 6px; border: 0; border-radius: 4px; background: transparent; color: var(--ink); cursor: pointer; }
+/* Keep Contact in the navigation row; the flag occupies the space above it. */
+.nav-actions { position: relative; display: flex; align-items: center; }
+.language-toggle { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 24px; padding: 3px 6px; border: 0; border-radius: 4px; background: transparent; color: var(--ink); cursor: pointer; }
 .language-toggle img { width: 28px; height: 18px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px var(--line); }
 .language-toggle:hover { background: var(--line); }
 .language-toggle:active { opacity: .75; }
 @media (max-width: 700px) {
-  .nav-actions { margin-top: 6px; }
-  nav .nav-actions .nav-contact { margin-top: 0; align-self: stretch; }
+  .nav-actions { margin-top: 24px; }
+  nav .nav-actions .nav-contact { margin-top: 0; width: 100%; }
 }
