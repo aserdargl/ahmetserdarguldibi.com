@@ -78,6 +78,9 @@ h2 { font: 600 21px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
 .language-toggle img { width: 28px; height: 18px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px var(--line); }
 .language-toggle:hover { background: var(--line); }
 .language-toggle:active { opacity: .75; }
+@media (min-width: 701px) {
+  .site-header { padding-top: 30px; }
+}
 @media (max-width: 700px) {
   .nav-actions { margin-top: 24px; }
   nav .nav-actions .nav-contact { margin-top: 0; width: 100%; }
