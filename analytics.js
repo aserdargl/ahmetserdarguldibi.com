@@ -37,6 +37,7 @@
   posthog.people = [];
   const config = {
     api_host: API_HOST,
+    asset_host: API_HOST,
     ui_host: 'https://eu.posthog.com',
     defaults: '2026-08-30',
     cookieless_mode: 'always',
