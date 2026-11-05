@@ -30,23 +30,6 @@
     }
   };
 
-  // Send on the first real departure, before unload-only beacon delivery can be lost.
-  const trackPageDeparture = (instance) => {
-    let hasLeftPage = false;
-    const captureDeparture = () => {
-      if (hasLeftPage) return;
-      hasLeftPage = true;
-      instance.capture('$pageleave', {}, {send_instantly: true, transport: 'fetch'});
-    };
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') captureDeparture();
-    });
-    window.addEventListener('pagehide', captureDeparture);
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted) hasLeftPage = false;
-    });
-  };
-
   // Queue initialization using the public PostHog HTML-snippet protocol.
   const posthog = window.posthog = [];
   posthog._i = [];
@@ -59,8 +42,7 @@
     cookieless_mode: 'always',
     person_profiles: 'never',
     capture_pageview: true,
-    capture_pageleave: false,
-    loaded: trackPageDeparture,
+    capture_pageleave: true,
     autocapture: false,
     rageclick: false,
     capture_dead_clicks: false,
