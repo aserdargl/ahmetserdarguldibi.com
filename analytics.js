@@ -4,7 +4,7 @@
   const SITE_HOSTS = ['ahmetserdarguldibi.com', 'www.ahmetserdarguldibi.com'];
   const PROJECT_TOKEN = 'phc_CsjeJRm4wNQXRQgQSMce6xWM7sMVMErLjost9JZiFcLp';
   const API_HOST = 'https://eu.i.posthog.com';
-  const SDK_URL = 'https://eu-assets.i.posthog.com/static/array.js';
+  const SDK_URL = `${API_HOST}/static/array.js`;
   const ALLOWED_EVENTS = new Set(['$pageview', '$pageleave']);
 
   if (!SITE_HOSTS.includes(window.location.hostname) || window.posthog ||
