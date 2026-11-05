@@ -7,8 +7,11 @@
   const SDK_URL = `${API_HOST}/static/array.js`;
   const ALLOWED_EVENTS = new Set(['$pageview', '$pageleave']);
 
-  if (!SITE_HOSTS.includes(window.location.hostname) || window.posthog ||
-      navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  if (!SITE_HOSTS.includes(window.location.hostname) || window.posthog) return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') {
+    console.info('Site analytics is disabled by your browser privacy preference.');
+    return;
+  }
 
   const cleanUrl = (value) => {
     if (!value) return value;
@@ -56,5 +59,6 @@
   script.async = true;
   script.crossOrigin = 'anonymous';
   script.src = SDK_URL;
+  script.onerror = () => console.warn('Site analytics could not load; page content remains available.');
   document.head.appendChild(script);
 })();
