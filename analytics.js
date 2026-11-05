@@ -5,7 +5,8 @@
   const PROJECT_TOKEN = 'phc_CsjeJRm4wNQXRQgQSMce6xWM7sMVMErLjost9JZiFcLp';
   const API_HOST = 'https://eu.i.posthog.com';
   const SDK_URL = `${API_HOST}/static/array.js`;
-  const ALLOWED_EVENTS = new Set(['$pageview', '$pageleave']);
+  const ALLOWED_EVENTS = new Set(['$pageview', '$pageleave', '$web_vitals']);
+  const URL_PROPERTIES = ['$current_url', '$referrer', '$initial_current_url', '$initial_referrer', 'navigationURL'];
 
   if (!SITE_HOSTS.includes(window.location.hostname) || window.posthog) return;
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') {
@@ -23,6 +24,29 @@
     }
   };
 
+  const cleanUrlProperties = (properties) => {
+    for (const key of URL_PROPERTIES) {
+      if (key in properties) properties[key] = cleanUrl(properties[key]);
+    }
+  };
+
+  // Send on the first real departure, before unload-only beacon delivery can be lost.
+  const trackPageDeparture = (instance) => {
+    let hasLeftPage = false;
+    const captureDeparture = () => {
+      if (hasLeftPage) return;
+      hasLeftPage = true;
+      instance.capture('$pageleave', {}, {send_instantly: true, transport: 'fetch'});
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') captureDeparture();
+    });
+    window.addEventListener('pagehide', captureDeparture);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) hasLeftPage = false;
+    });
+  };
+
   // Queue initialization using the public PostHog HTML-snippet protocol.
   const posthog = window.posthog = [];
   posthog._i = [];
@@ -35,20 +59,26 @@
     cookieless_mode: 'always',
     person_profiles: 'never',
     capture_pageview: true,
-    capture_pageleave: true,
+    capture_pageleave: false,
+    loaded: trackPageDeparture,
     autocapture: false,
     rageclick: false,
     capture_dead_clicks: false,
     capture_heatmaps: false,
     capture_exceptions: false,
-    capture_performance: false,
+    capture_performance: {web_vitals: true, web_vitals_attribution: false},
     disable_session_recording: true,
     advanced_disable_feature_flags: true,
     before_send: (event) => {
       if (!ALLOWED_EVENTS.has(event.event)) return null;
       event.properties.site = 'ahmetserdarguldibi.com';
-      for (const key of ['$current_url', '$referrer', '$initial_current_url', '$initial_referrer']) {
-        if (key in event.properties) event.properties[key] = cleanUrl(event.properties[key]);
+      cleanUrlProperties(event.properties);
+      if (event.event === '$web_vitals') {
+        for (const [key, metric] of Object.entries(event.properties)) {
+          if (key.startsWith('$web_vitals_') && key.endsWith('_event') && metric) {
+            cleanUrlProperties(metric);
+          }
+        }
       }
       return event;
     },
