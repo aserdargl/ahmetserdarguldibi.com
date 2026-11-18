@@ -82,3 +82,13 @@ h2 { font: 600 21px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
   .nav-actions { margin-top: 6px; gap: 18px; }
   nav .nav-actions .nav-contact { margin-top: 0; flex: 1; }
 }
+
+/* Keep the repeating pattern visible around the content on narrow screens. */
+@media (max-width: 767px) {
+  body {
+    background-image: url('images/Logo6A-mobile.webp');
+    background-position: top center;
+    background-size: 320px auto;
+  }
+  .site-shell { margin-block: 30px; }
+}
