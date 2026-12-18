@@ -92,3 +92,10 @@ h2 { font: 600 21px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
   }
   .site-shell { margin-block: 30px; }
 }
+
+.software-page .downloads-title { font-size: 16px; margin-bottom: 12px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 6px; }
+.resource-grid.catalog { row-gap: 0; }
+.catalog article { padding: 16px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+.catalog article:target h3 { color: var(--accent); }
+.catalog .download-label + .download-label { margin-left: 12px; }
