@@ -1,5 +1,6 @@
 /** Shared Turkish and English text for the site. English remains the default. */
 const turkishText = new Map(Object.entries({
+  "Latest release": "Son sürüm",
   "Downloads": "İndirmeler",
   "GitHub profile": "GitHub profili",
   "Economic Freedom Map": "Ekonomik Özgürlük Haritası",

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x2="0.35" y2="1">
+      <stop stop-color="#189d98"/>
+      <stop offset="1" stop-color="#155477"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#bg)"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 12h34v40H15z" stroke="white" stroke-width="3" fill="white"/>
+    <circle cx="23" cy="21" r="3.4" fill="#13697b"/>
+    <circle cx="23" cy="21" r="2" fill="white"/>
+    <circle cx="32" cy="21" r="3.4" fill="#13697b"/>
+    <circle cx="41" cy="21" r="3.4" fill="#13697b"/>
+    <circle cx="41" cy="21" r="2" fill="white"/>
+    <circle cx="23" cy="32" r="3.4" fill="#13697b"/>
+    <circle cx="23" cy="32" r="2" fill="white"/>
+    <circle cx="32" cy="32" r="3.4" fill="#13697b"/>
+    <circle cx="32" cy="32" r="2" fill="white"/>
+    <circle cx="41" cy="32" r="3.4" fill="#13697b"/>
+    <circle cx="23" cy="43" r="3.4" fill="#13697b"/>
+    <circle cx="32" cy="43" r="3.4" fill="#13697b"/>
+    <circle cx="32" cy="43" r="2" fill="white"/>
+    <circle cx="41" cy="43" r="3.4" fill="#13697b"/>
+    <circle cx="41" cy="43" r="2" fill="white"/>
+  </g>
+</svg>
