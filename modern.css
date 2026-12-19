@@ -109,7 +109,7 @@ h2 { font: 600 21px/1.45 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
 .catalog .download-label + .download-label { margin-left: 12px; }
 
 /* Keep the ornament layer stationary while changing the paper. */
-html[data-aged-paper] body {
+html[data-paper="aged"] body {
   background-image:
     linear-gradient(90deg, #ad71321c, transparent 14%, transparent 86%, #ad71321c),
     url('images/parchment-wear.webp'),
@@ -137,11 +137,31 @@ html[data-aged-paper] body {
   background: currentColor;
   opacity: .52;
 }
-.paper-toggle[aria-pressed="true"] { color: var(--accent); }
-.paper-toggle:is(:hover, :focus-visible, [aria-pressed="true"])::before { opacity: 1; }
+html[data-paper="aged"] .paper-toggle { color: var(--accent); }
+html[data-paper="antique"] .paper-toggle { color: var(--ink); }
+html[data-paper="aged"] .paper-toggle::before,
+html[data-paper="antique"] .paper-toggle::before,
+.paper-toggle:is(:hover, :focus-visible)::before { opacity: 1; }
 @media (max-width: 767px) {
-  html[data-aged-paper] body { background-size: 100% 100%, 370px auto, 320px auto; }
+  html[data-paper="aged"] body { background-size: 100% 100%, 370px auto, 320px auto; }
 }
 @media (max-width: 700px) {
   .paper-toggle { margin-inline: -14px 0; }
+}
+
+/* Stretch only the wear layer to the page edges, leaving the motif repeat intact. */
+html[data-paper="antique"] {
+  position: relative;
+  min-height: 100%;
+}
+html[data-paper="antique"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('images/parchment-antique.webp') center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: .56;
+  filter: saturate(.66);
 }

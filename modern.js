@@ -27,14 +27,23 @@ if (yearLabel) yearLabel.textContent = String(new Date().getFullYear());
 const paperToggle = document.querySelector('.paper-toggle');
 const paperKey = 'asg.agedParchment';
 
-function applyPaper(aged) {
-  document.documentElement.toggleAttribute('data-aged-paper', aged);
-  paperToggle?.setAttribute('aria-pressed', String(aged));
+const paperStyles = ['normal', 'aged', 'antique'];
+
+function describePaper() {
+  const names = document.documentElement.lang === 'tr'
+    ? ['Normal', 'Hafif eskitilmiş', 'Antika']
+    : ['Normal', 'Lightly aged', 'Antique'];
+  paperToggle?.setAttribute('aria-description', names[paperStyles.indexOf(document.documentElement.dataset.paper)]);
+}
+
+function applyPaper(index) {
+  document.documentElement.dataset.paper = paperStyles[index] || paperStyles[0];
+  describePaper();
 }
 
 function restorePaper() {
-  try { applyPaper(localStorage.getItem(paperKey) === '1'); }
-  catch { /* Keep the current choice if storage is blocked. */ }
+  try { applyPaper(Number(localStorage.getItem(paperKey))); }
+  catch { if (!document.documentElement.dataset.paper) applyPaper(0); }
 }
 
 restorePaper();
@@ -42,8 +51,8 @@ window.addEventListener('pageshow', event => {
   if (event.persisted) restorePaper();
 });
 paperToggle?.addEventListener('click', () => {
-  const aged = !document.documentElement.hasAttribute('data-aged-paper');
-  applyPaper(aged);
-  try { localStorage.setItem(paperKey, aged ? '1' : '0'); }
+  const next = (paperStyles.indexOf(document.documentElement.dataset.paper) + 1) % paperStyles.length;
+  applyPaper(next);
+  try { localStorage.setItem(paperKey, String(next)); }
   catch { /* Switching still works on this page. */ }
 });

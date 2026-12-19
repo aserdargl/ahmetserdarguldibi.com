@@ -59,7 +59,7 @@ const turkishText = new Map(Object.entries({
   'Karabuk University': 'Karabük Üniversitesi',
   'Engineering and Natural Science Faculty': 'Mühendislik ve Doğa Bilimleri Fakültesi',
   'Mechanical Engineering': 'Makine Mühendisliği',
-  'Aged parchment': 'Eskitilmiş parşömen',
+  'Change parchment style': 'Parşömen stilini değiştir',
   'Download': 'İndir',
   'Click a card to download the software.': 'Yazılımı indirmek için ilgili karta tıklayabilirsiniz.',
   'Course materials, assignments, and project documents.': 'Ders içerikleri, ödevler ve proje belgeleri.',
@@ -118,6 +118,7 @@ function setSiteLanguage(language) {
   document.documentElement.lang = language;
   translateText(language);
   translateAttributes(language);
+  if (typeof describePaper === "function") describePaper();
   if (languageToggle) {
     const nextLanguageLabel = language === 'tr' ? 'İngilizceye geç' : 'Switch to Turkish';
     const flag = languageToggle.querySelector('img');
