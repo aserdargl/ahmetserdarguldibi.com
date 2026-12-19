@@ -59,7 +59,7 @@ const turkishText = new Map(Object.entries({
   'Karabuk University': 'Karabük Üniversitesi',
   'Engineering and Natural Science Faculty': 'Mühendislik ve Doğa Bilimleri Fakültesi',
   'Mechanical Engineering': 'Makine Mühendisliği',
-  'Back to top': 'Yukarı',
+  'Aged parchment': 'Eskitilmiş parşömen',
   'Download': 'İndir',
   'Click a card to download the software.': 'Yazılımı indirmek için ilgili karta tıklayabilirsiniz.',
   'Course materials, assignments, and project documents.': 'Ders içerikleri, ödevler ve proje belgeleri.',
